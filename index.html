@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="查詢名字的 Big-5 與 Unicode 字碼，練習用微軟注音輸入。"><title>名字字碼練習</title><link rel="stylesheet" href="style.css"><script defer src="codes.js"></script><script defer src="app.js"></script></head>
+<body>
+<header><div class="wrap mast"><span class="brand"><b>字</b> 名字字碼練習</span><span class="platform">Windows · 微軟注音</span></div></header>
+<main class="wrap">
+<nav aria-label="練習進度"><ol><li aria-current="step"><span>1</span>輸入名字</li><li><span>2</span>查字碼</li><li><span>3</span>練習打字</li></ol></nav>
+<section id="name-step" class="panel entry">
+<div><h1 tabindex="-1">輸入名字最後兩字</h1><p>先切換到微軟注音，用平常的方式打出名字的最後兩個字。</p>
+<form id="name-form"><label for="name">名字最後兩字</label><input id="name" placeholder="例如：大明" autocomplete="off" spellcheck="false" required><p id="name-error" class="feedback" role="status"></p><button>前往查字碼</button></form></div>
+<aside class="example" aria-label="大明字碼範例"><p>以「大明」為例</p><div class="examples"><div><small>第一個字</small><strong>大</strong><span>Big-5</span><code>A46A</code></div><div><small>第二個字</small><strong>明</strong><span>Unicode</span><code>660E</code></div></div></aside>
+</section>
+<section id="lookup-step" class="panel" hidden>
+<h1 tabindex="-1">查詢兩個字的字碼</h1><p>在全字庫分別查兩個字，再把查到的字碼填在這裡。</p><a class="external" href="https://www.cns11643.gov.tw/" target="_blank" rel="noopener noreferrer">開啟全字庫（新分頁）</a>
+<form id="lookup-form" novalidate><div class="lookup-grid">
+<div class="lookup-card"><strong id="first-char"></strong><div><label for="big5">第一字的 Big-5</label><input id="big5" placeholder="例如：A46A" autocomplete="off" spellcheck="false" aria-describedby="big5-feedback"><p id="big5-feedback" class="feedback" role="status"></p></div></div>
+<div class="lookup-card"><strong id="second-char"></strong><div><label for="unicode">第二字的 Unicode</label><input id="unicode" placeholder="例如：660E" autocomplete="off" spellcheck="false" aria-describedby="unicode-feedback"><p id="unicode-feedback" class="feedback" role="status"></p></div></div>
+</div><div class="actions"><button type="button" class="secondary" id="edit-name">返回修改名字</button><button>核對字碼</button></div></form>
+</section>
+<section id="practice-step" class="panel practice" hidden><div class="practice-heading"><div><p id="practice-label" class="eyebrow"></p><h1 tabindex="-1">用字碼打出這個字</h1></div><strong id="target-char" class="target"></strong></div>
+<p>切到微軟注音的中文模式，點選輸入框，依序按下這些鍵。</p>
+<div id="sequence" class="key-row" aria-label="按鍵順序"></div>
+<div class="number-guide"><span>請用鍵盤上方的數字列</span><div id="number-row" class="key-row" aria-hidden="true"></div></div>
+<label for="practice-input">在這裡輸入</label><input id="practice-input" autocomplete="off" spellcheck="false" aria-describedby="practice-feedback">
+<p id="practice-feedback" class="feedback" role="status"></p>
+<div class="actions"><button type="button" class="secondary" id="back-codes">返回字碼</button><button type="button" class="secondary" id="retry">清除重試</button><button type="button" id="next" hidden>練習第二字</button></div>
+</section>
+<section id="done-step" class="panel done" hidden><h1 tabindex="-1">完成練習！</h1><div id="done-name"></div><p>兩個字的按鍵順序與輸入結果都已通過核對。</p><button id="restart">重新開始</button></section>
+<footer><span>資料只留在此頁面，關閉或重新整理就會清除。</span><a href="https://data.gov.tw/dataset/5961" target="_blank" rel="noopener noreferrer">字碼資料來源</a></footer>
+</main></body></html>
